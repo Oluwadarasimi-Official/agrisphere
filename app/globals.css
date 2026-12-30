@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --as-emerald-950: #052e1f;
+  --as-emerald-900: #064e33;
+  --as-emerald-700: #047857;
+  --as-emerald-500: #10b981;
+  --as-emerald-100: #d1fae5;
+  --as-cream: #f4fbf6;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(6, 78, 51, 0.1), transparent 55%),
+    var(--as-cream);
+  color: #0b1f16;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100dvh;
+}
+
+@layer components {
+  /* Frosted glass card */
+  .glass {
+    @apply rounded-3xl border border-white/50 bg-white/60 shadow-[0_8px_32px_rgba(6,78,51,0.10)] backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply rounded-3xl border border-white/60 bg-white/80 shadow-[0_12px_40px_rgba(6,78,51,0.14)] backdrop-blur-2xl;
+  }
+  .glass-dark {
+    @apply rounded-3xl border border-emerald-300/20 bg-emerald-950/70 text-emerald-50 shadow-[0_12px_40px_rgba(0,0,0,0.25)] backdrop-blur-2xl;
+  }
+  /* Primary emerald button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 px-5 py-3 font-semibold text-white shadow-lg shadow-emerald-900/25 transition active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-white/70 px-5 py-3 font-semibold text-emerald-900 backdrop-blur transition active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-red-500 to-red-700 px-5 py-3 font-semibold text-white shadow-lg transition active:scale-[0.98] disabled:opacity-50;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-emerald-100 bg-white/80 px-4 py-3 text-[15px] outline-none backdrop-blur transition placeholder:text-emerald-900/35 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/25;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-emerald-950/80;
+  }
+  .chip {
+    @apply inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-100 bg-white/70 px-4 py-2 text-sm font-medium text-emerald-950/70 backdrop-blur transition;
+  }
+  .chip-active {
+    @apply border-emerald-700 bg-emerald-700 text-white shadow-md shadow-emerald-900/20;
+  }
+  .section-title {
+    @apply text-xl font-extrabold tracking-tight text-emerald-950;
+  }
+  .hero-card {
+    @apply relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-800 via-emerald-700 to-emerald-600 p-6 text-white shadow-xl shadow-emerald-900/30 sm:p-8;
+  }
+  .stat-card {
+    @apply glass p-4 text-center sm:p-5;
+  }
+  .page {
+    @apply mx-auto w-full max-w-3xl px-4 pb-32 pt-4 sm:max-w-5xl;
+  }
+  .page-wide {
+    @apply mx-auto w-full max-w-6xl px-4 pb-32 pt-4;
+  }
+  .bottom-nav {
+    @apply fixed inset-x-0 bottom-0 z-40 border-t border-white/50 bg-white/75 backdrop-blur-2xl;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .skeleton {
+    @apply animate-pulse rounded-2xl bg-emerald-900/10;
+  }
+}
+
+/* thin scrollbars for chip rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* welcome seed-to-sprout animation (max ~2s, skippable) */
+@keyframes as-sprout {
+  0% { transform: scale(0.6) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.as-sprout {
+  animation: as-sprout 1.6s ease-out both;
+}
