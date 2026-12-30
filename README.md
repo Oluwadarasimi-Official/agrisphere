@@ -1,7 +1,7 @@
 # AgriSphere — Connect. Grow. Trade.
 
 A complete, database-driven agricultural technology platform: marketplace, trader
-business management (inventory, sales, P&L), community, messaging, Agri Academy,
+business management (inventory, sales, P&L), community, messaging,
 farm management, AI assistant, services, logistics, notifications, and admin —
 rebuilt with real functionality behind the original AgriSphere interface.
 
@@ -110,7 +110,7 @@ in the Vercel project settings, then deploy. No special build config needed
   payment succeeded unless confirmed.
 - **RLS** is enabled on every table. Private business records, orders, messages,
   farms, notifications, and AI history are scoped to owners/members; public
-  catalog content (products, posts, courses, services) is anonymously readable.
+  catalog content (products, posts, services) is anonymously readable.
 - **Logistics** tracks delivery status as text + timestamps only — no fake GPS.
 
 ## Project layout

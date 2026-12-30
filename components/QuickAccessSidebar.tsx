@@ -8,7 +8,6 @@ const QUICK_LINKS = [
   { href: "/market", label: "Marketplace", icon: "🧺" },
   { href: "/community", label: "Community", icon: "👥" },
   { href: "/messages", label: "Messages", icon: "💬" },
-  { href: "/academy", label: "Academy", icon: "🎓" },
   { href: "/farm", label: "My Farm", icon: "🌾" },
   { href: "/services", label: "Services", icon: "🛠️" },
   { href: "/logistics", label: "Logistics", icon: "🚚" },

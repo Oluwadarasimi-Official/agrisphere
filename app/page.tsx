@@ -22,15 +22,6 @@ interface PostCard {
   author: { full_name: string } | null;
 }
 
-interface CourseCard {
-  id: string;
-  slug: string;
-  title: string;
-  category: string;
-  level: string;
-  cover_emoji: string;
-}
-
 const TYPE_EMOJI: Record<string, string> = {
   post: "💬",
   tip: "💡",
@@ -44,8 +35,8 @@ export const dynamic = "force-dynamic";
 /**
  * Home dashboard — replicates the AgriSphere home design exactly:
  * white header (from layout), big emerald hero card, 2×2 stat cards,
- * search, quick-access grid, marketplace highlights, community and
- * academy previews — all powered by real Supabase data.
+ * search, quick-access grid, marketplace highlights and community
+ * previews — all powered by real Supabase data.
  */
 export default async function Home({
   searchParams,
@@ -56,7 +47,7 @@ export default async function Home({
   // All home data in parallel with a hard cap: a slow/paused backend must
   // never hang the landing page — sections simply render empty instead.
   const empty = { data: null } as const;
-  const [userRes, productsRes, postsRes, coursesRes] = await Promise.all([
+  const [userRes, productsRes, postsRes] = await Promise.all([
     withTimeout(supabase.auth.getUser(), 10000, {
       data: { user: null },
       error: null,
@@ -84,21 +75,10 @@ export default async function Home({
       4000,
       empty as never
     ),
-    withTimeout(
-      supabase
-        .from("as_courses")
-        .select("id, slug, title, category, level, cover_emoji")
-        .eq("is_published", true)
-        .order("created_at", { ascending: false })
-        .limit(3),
-      4000,
-      empty as never
-    ),
   ]);
   const user = (userRes as { data: { user: unknown } }).data.user;
   const products = (productsRes as { data: unknown[] | null }).data;
   const posts = (postsRes as { data: unknown[] | null }).data;
-  const courses = (coursesRes as { data: unknown[] | null }).data;
 
   const getStartedHref = user ? "/profile" : "/signup";
 
@@ -132,7 +112,7 @@ export default async function Home({
           </h1>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/85">
             AgriSphere unites a marketplace, social network, farm management,
-            knowledge and logistics — built to work with zero external
+            services and logistics — built to work with zero external
             services.
           </p>
 
@@ -161,7 +141,7 @@ export default async function Home({
         {[
           { label: "Active Members", icon: "👥", href: "/community" },
           { label: "Listings", icon: "🧺", href: "/market" },
-          { label: "Academy Courses", icon: "🎓", href: "/academy" },
+          { label: "Services", icon: "🛠️", href: "/services" },
           { label: "Community Posts", icon: "💬", href: "/community" },
         ].map((s) => (
           <Link
@@ -317,49 +297,6 @@ export default async function Home({
         </section>
       )}
 
-      {/* ============ ACADEMY PREVIEW ============ */}
-      {courses && courses.length > 0 && (
-        <section className="mt-10">
-          <div className="flex items-end justify-between">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#0c8a4a]">
-                Learn & grow
-              </p>
-              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-neutral-900 sm:text-3xl">
-                Agri Academy
-              </h2>
-            </div>
-            <Link
-              href="/academy"
-              className="shrink-0 text-sm font-bold text-[#0b7a43] underline-offset-2 hover:underline"
-            >
-              All courses →
-            </Link>
-          </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            {(courses as unknown as CourseCard[]).map((c) => (
-              <Link
-                key={c.id}
-                href={`/academy/${c.slug}`}
-                className="rounded-[1.75rem] bg-white p-5 shadow-[0_10px_35px_rgba(6,80,45,0.07)] transition active:scale-[0.98]"
-              >
-                <span
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-50 text-2xl"
-                  aria-hidden
-                >
-                  {c.cover_emoji}
-                </span>
-                <p className="mt-3 line-clamp-2 text-[15px] font-extrabold leading-snug text-neutral-900">
-                  {c.title}
-                </p>
-                <p className="mt-1 text-xs font-bold uppercase tracking-widest text-[#0b7a43]">
-                  {c.category} · {c.level}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }

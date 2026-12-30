@@ -12,7 +12,6 @@ export async function GET() {
       "as_products",
       "as_orders",
       "as_posts",
-      "as_courses",
       "as_services",
     ] as const;
 
@@ -41,7 +40,6 @@ export async function GET() {
       products: counts.as_products,
       orders: counts.as_orders,
       posts: counts.as_posts,
-      courses: counts.as_courses,
       services: counts.as_services,
       gmv_kobo,
     });

@@ -31,7 +31,7 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "users", label: "👥 Users" },
   { key: "marketplace", label: "🏪 Marketplace" },
   { key: "community", label: "💬 Community" },
-  { key: "content", label: "📚 Courses & Services" },
+  { key: "content", label: "🛠️ Services" },
   { key: "audit", label: "🧾 Audit log" },
 ];
 
@@ -44,7 +44,6 @@ interface Stats {
   products: number;
   orders: number;
   posts: number;
-  courses: number;
   services: number;
   gmv_kobo: number;
 }
@@ -83,15 +82,6 @@ interface ReportRow {
     created_at: string;
     author?: { full_name: string | null } | null;
   } | null;
-}
-
-interface CourseRow {
-  id: string;
-  title: string;
-  category: string;
-  level: string;
-  is_published: boolean;
-  created_at: string;
 }
 
 interface ServiceRowAdmin {
@@ -213,7 +203,6 @@ function OverviewTab() {
         <StatCard value={stats.products.toLocaleString()} label="Products" />
         <StatCard value={stats.orders.toLocaleString()} label="Orders" />
         <StatCard value={stats.posts.toLocaleString()} label="Posts" />
-        <StatCard value={stats.courses.toLocaleString()} label="Courses" />
         <StatCard value={stats.services.toLocaleString()} label="Services" />
       </div>
       <div className="mt-4">
@@ -611,10 +600,9 @@ function CommunityTab() {
   );
 }
 
-/* ================= COURSES & SERVICES ================= */
+/* ================= SERVICES ================= */
 
 function ContentTab() {
-  const [courses, setCourses] = useState<CourseRow[]>([]);
   const [services, setServices] = useState<ServiceRowAdmin[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -625,10 +613,8 @@ function ContentTab() {
     setError(null);
     try {
       const body = await apiGet<{
-        courses: CourseRow[];
         services: ServiceRowAdmin[];
       }>("/api/admin/content");
-      setCourses(body.courses);
       setServices(body.services);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load content");
@@ -640,25 +626,6 @@ function ContentTab() {
   useEffect(() => {
     load();
   }, [load]);
-
-  async function toggleCourse(c: CourseRow) {
-    setBusyId(c.id);
-    setError(null);
-    try {
-      await apiPatch(`/api/admin/courses/${c.id}`, {
-        is_published: !c.is_published,
-      });
-      setCourses((prev) =>
-        prev.map((x) =>
-          x.id === c.id ? { ...x, is_published: !x.is_published } : x
-        )
-      );
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Update failed");
-    } finally {
-      setBusyId(null);
-    }
-  }
 
   async function toggleService(s: ServiceRowAdmin) {
     setBusyId(s.id);
@@ -688,50 +655,7 @@ function ContentTab() {
     <div className="mt-4">
       {error && <ErrorNote message={error} />}
 
-      <Eyebrow>Courses</Eyebrow>
-      <h3 className="mt-1 text-2xl font-extrabold tracking-tight text-neutral-900">
-        Academy courses
-      </h3>
-      {courses.length === 0 ? (
-        <div className="mt-3">
-          <EmptyState
-            emoji="📚"
-            title="No courses"
-            body="Academy courses will appear here."
-          />
-        </div>
-      ) : (
-        <div className="mt-3 space-y-3">
-          {courses.map((c) => (
-            <Card key={c.id} className="flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="truncate text-base font-extrabold text-neutral-900">
-                  {c.title}
-                </p>
-                <p className="mt-0.5 text-xs text-neutral-500">
-                  {c.category} · {c.level} · {formatDate(c.created_at)}
-                </p>
-              </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <StatusPill status={c.is_published ? "published" : "unpublished"} />
-                <SecondaryButton
-                  className="!px-4 !py-2 !text-xs"
-                  onClick={() => toggleCourse(c)}
-                  disabled={busyId === c.id}
-                >
-                  {busyId === c.id
-                    ? "…"
-                    : c.is_published
-                      ? "⏸ Unpublish"
-                      : "▶ Publish"}
-                </SecondaryButton>
-              </div>
-            </Card>
-          ))}
-        </div>
-      )}
-
-      <div className="mt-8">
+      <div>
         <Eyebrow>Services</Eyebrow>
         <h3 className="mt-1 text-2xl font-extrabold tracking-tight text-neutral-900">
           Listed services

@@ -26,7 +26,6 @@ const TYPE_EMOJI: Record<string, string> = {
   order: "🧺",
   message: "💬",
   community: "👥",
-  academy: "🎓",
   service: "🛠️",
   delivery: "🚚",
   farm: "🌾",
